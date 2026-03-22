@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerechtigkeitsprinzipien | Fachportal Ethik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f5f7fa;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+        
+        /* Intro */
+        .intro-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .intro-section p {
+            font-size: 1.15em;
+            line-height: 1.7;
+        }
+        
+        /* Navigation */
+        nav {
+            background: #ecf0f1;
+            padding: 25px;
+            margin-bottom: 50px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        nav h3 {
+            font-size: 1.4em;
+            color: #34495e;
+            margin-bottom: 20px;
+        }
+        
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+        
+        .nav-1 { background: #e74c3c; }
+        .nav-2 { background: #3498db; }
+        .nav-3 { background: #2ecc71; }
+        .nav-4 { background: #f39c12; }
+        
+        nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        /* Articles */
+        article {
+            margin-bottom: 70px;
+            scroll-margin-top: 20px;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 6px solid;
+        }
+        
+        .article-1 { 
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+            border-color: #e74c3c; 
+        }
+        .article-2 { 
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+            border-color: #3498db; 
+        }
+        .article-3 { 
+            background: linear-gradient(135deg, #f0fff4 0%, #ffffff 100%);
+            border-color: #2ecc71; 
+        }
+        .article-4 { 
+            background: linear-gradient(135deg, #fffbf0 0%, #ffffff 100%);
+            border-color: #f39c12; 
+        }
+        
+        article h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .number-badge {
+            background: #34495e;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        
+        /* Image Sections */
+        .image-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .image-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .image-icon {
+            font-size: 5em;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .image-caption {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+        
+        /* Text Content */
+        article p {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+        
+        article h3 {
+            font-size: 1.5em;
+            color: #34495e;
+            margin: 30px 0 15px;
+        }
+        
+        /* Terms */
+        .term {
+            color: #3498db;
+            font-weight: 600;
+            cursor: help;
+            border-bottom: 2px dotted #3498db;
+            position: relative;
+        }
+        
+        .term:hover::after {
+            content: attr(data-definition);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            width: 300px;
+            font-size: 0.9em;
+            font-weight: normal;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            line-height: 1.6;
+            white-space: normal;
+        }
+        
+        /* Troy Davis Box */
+        .troy-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border-left: 5px solid #e17055;
+        }
+        
+        .troy-box h3 {
+            color: #d63031;
+            margin-top: 0;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .troy-box p {
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+        
+        /* Arguments */
+        .arguments {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .arg-box {
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid;
+        }
+        
+        .arg-pro {
+            background: #e8f8f5;
+            border-color: #1abc9c;
+        }
+        
+        .arg-contra {
+            background: #fadbd8;
+            border-color: #e74c3c;
+        }
+        
+        .arg-box h4 {
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+        
+        .arg-pro h4 { color: #16a085; }
+        .arg-contra h4 { color: #c0392b; }
+        
+        .arg-box p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            text-align: left;
+        }
+        
+        /* Help Section */
+        .help-section {
+            margin: 35px 0;
+        }
+        
+        .help-button {
+            background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.05em;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .help-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 92, 231, 0.4);
+        }
+        
+        .help-icon {
+            font-size: 1.2em;
+            transition: transform 0.3s;
+        }
+        
+        .help-button.active .help-icon {
+            transform: rotate(180deg);
+        }
+        
+        .help-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #f8f9fa;
+            border: 2px solid #a29bfe;
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+        }
+        
+        .help-content.active {
+            max-height: 1500px;
+            padding: 25px;
+        }
+        
+        .help-level {
+            margin-bottom: 20px;
+            padding: 18px;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #6c5ce7;
+        }
+        
+        .help-level h4 {
+            margin-bottom: 10px;
+            color: #6c5ce7;
+            font-size: 1.1em;
+        }
+        
+        .help-level p {
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+                margin: 20px 10px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .arguments {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚖️ Gerechtigkeitsprinzipien</h1>
+    <p>Wie beurteilen verschiedene Prinzipien die Todesstrafe?</p>
+</header>
+
+<div class="container">
+    
+    <!-- Kurze Intro -->
+    <div class="intro-section">
+        <p>
+            <strong>Du bist jetzt Experte oder Expertin!</strong> Auf dieser Seite findest du vier verschiedene Gerechtigkeitsprinzipien. Jedes Prinzip hat eine andere Meinung zur Todesstrafe. Deine Aufgabe: Werde Experte für dein Prinzip und erkläre es den anderen!
+        </p>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <h3>📚 Die vier Prinzipien im Überblick</h3>
+        <div class="nav-grid">
+            <a href="#prinzip1" class="nav-1">1. Vergeltungsgerechtigkeit</a>
+            <a href="#prinzip2" class="nav-2">2. Präventionsgerechtigkeit</a>
+            <a href="#prinzip3" class="nav-3">3. Resozialisierungsgerechtigkeit</a>
+            <a href="#prinzip4" class="nav-4">4. Menschenwürde</a>
+        </div>
+    </nav>
+    
+    <!-- PRINZIP 1 -->
+    <article id="prinzip1" class="article-1">
+        <h2><span class="number-badge">1</span> Vergeltungsgerechtigkeit</h2>
+        
+        <div class="image-section">
+            <div class="image-box">
+                <div class="image-icon">⚖️</div>
+            </div>
+            <p class="image-caption">Die Waage symbolisiert: Die Strafe muss zur Tat passen</p>
+        </div>
+        
+        <p>
+            Die <span class="term" data-definition="Vergeltung = Jemand bekommt für seine Handlung eine passende Strafe zurück">Vergeltungsgerechtigkeit</span> ist eine der ältesten Ideen von Gerechtigkeit. Sie sagt: Wer etwas Schlimmes tut, muss dafür in gleichem Maße <span class="term" data-definition="Bestraft werden = Eine Strafe bekommen">bestraft werden</span>. Die Strafe soll zur Tat passen. Ein berühmter Satz dazu ist: <strong>„Auge um Auge, Zahn um Zahn"</strong>. Das bedeutet: Wer jemandem ein Auge ausschlägt, verliert selbst ein Auge. Wer einen Menschen tötet, verliert selbst sein Leben.
+        </p>
+        
+        <p>
+            Dieser Satz ist über 3.700 Jahre alt und kommt aus dem alten Babylon (heute Irak). Damals war das ein Fortschritt, weil es <span class="term" data-definition="Rache = Wenn man jemandem aus Wut oder Hass Schaden zufügt, weil er einem selbst geschadet hat">Rache</span> begrenzte. Vorher konnte eine ganze Familie für die Tat eines Einzelnen getötet werden. „Auge um Auge" bedeutete: Die Strafe darf nicht größer sein als die Tat. Heute verstehen wir das nicht mehr wörtlich, aber die Idee bleibt: <strong>Die Strafe muss angemessen sein.</strong>
+        </p>
+        
+        <h3>Was bedeutet das für die Todesstrafe?</h3>
+        
+        <p>
+            Nach der Vergeltungsgerechtigkeit ist die Todesstrafe bei Mord gerecht. Warum? Weil Leben für Leben genommen wird. Das Leben des Opfers war wertvoll, deshalb ist die höchste Strafe – die Todesstrafe – die richtige Antwort. Die Familie des Opfers bekommt so Gerechtigkeit. Viele Menschen empfinden das als fair: Der Täter soll das gleiche Schicksal erleiden wie sein Opfer.
+        </p>
+        
+        <p>
+            Aber es gibt auch Kritik: Ist Vergeltung nicht einfach nur Rache? Wenn der Staat einen Menschen tötet, handelt er dann nicht genauso wie der Mörder? Und was passiert, wenn ein <span class="term" data-definition="Justizirrtum = Das Gericht macht einen Fehler und verurteilt die falsche Person">Justizirrtum</span> vorliegt und die falsche Person <span class="term" data-definition="Hingerichtet = Getötet als Strafe durch den Staat">hingerichtet</span> wird? Dann kann man den Fehler nicht mehr rückgängig machen.
+        </p>
+        
+        <div class="troy-box">
+            <h3>📋 Beispiel: Der Fall Troy Davis</h3>
+            <p>
+                Troy Davis wurde <span class="term" data-definition="Beschuldigt = Jemand sagt, dass er etwas Schlimmes getan hat">beschuldigt</span>, 1989 einen Polizisten namens Mark MacPhail erschossen zu haben. Er wurde zum Tode <span class="term" data-definition="Verurteilt = Das Gericht entscheidet, dass jemand schuldig ist und eine Strafe bekommt">verurteilt</span> und 2011 hingerichtet.
+            </p>
+            <p>
+                <strong>Wie würde die Vergeltungsgerechtigkeit urteilen?</strong> Sie würde sagen: Troy Davis hat einen Menschen getötet, also muss er selbst sterben. Das ist gerecht, weil Leben für Leben genommen wird. Die Familie des Polizisten bekommt so Gerechtigkeit.
+            </p>
+            <p>
+                <strong>Das Problem:</strong> Später nahmen 7 von 9 <span class="term" data-definition="Zeugen = Menschen, die etwas gesehen haben und vor Gericht darüber aussagen">Zeugen</span> ihre Aussagen zurück. Vielleicht war Troy Davis unschuldig. Was ist dann mit der Vergeltungsgerechtigkeit? Wenn die falsche Person bestraft wird, funktioniert das Prinzip nicht mehr.
+            </p>
+        </div>
+        
+        <div class="arguments">
+            <div class="arg-box arg-pro">
+                <h4>✅ Argument FÜR die Todesstrafe</h4>
+                <p>
+                    Troy Davis hat (laut Urteil) einen Polizisten ermordet. Nach der Vergeltungsgerechtigkeit ist die Todesstrafe gerecht, weil Leben für Leben genommen wird. Die Familie des Opfers hat ein Recht darauf, dass der Täter die gleiche <span class="term" data-definition="Konsequenz = Folge einer Handlung">Konsequenz</span> erfährt wie ihr Angehöriger.
+                </p>
+            </div>
+            <div class="arg-box arg-contra">
+                <h4>❌ Argument GEGEN die Todesstrafe</h4>
+                <p>
+                    Wenn Troy Davis unschuldig war, wurde ein Unschuldiger getötet. Die Vergeltungsgerechtigkeit funktioniert dann nicht mehr, weil die Strafe nicht zur Tat passt – es gab ja keine Tat. Der Fehler kann nicht rückgängig gemacht werden. Außerdem: Ist es nicht Rache, wenn der Staat auch tötet?
+                </p>
+            </div>
+        </div>
+        
+        <div class="help-section">
+            <button class="help-button" onclick="toggleHelp(1)">
+                <span>💡 Brauchst du Hilfe? Hier gibt es Erklärungen!</span>
+                <span class="help-icon">▼</span>
+            </button>
+            <div class="help-content" id="help-1">
+                <div class="help-level">
+                    <h4>🔤 Wichtige Wörter erklärt</h4>
+                    <p><strong>Vergeltung:</strong> Zurückgeben, was man bekommen hat (oft als Strafe).</p>
+                    <p><strong>Angemessen:</strong> Passend, nicht zu viel und nicht zu wenig.</p>
+                    <p><strong>Prinzip:</strong> Eine Grundregel oder Leitidee.</p>
+                    <p><strong>Proportionalität:</strong> Das richtige Verhältnis – die Strafe muss zur Tat passen.</p>
+                </div>
+                
+                <div class="help-level">
+                    <h4>📖 Einfach erklärt</h4>
+                    <p>
+                        <strong>Die Grundidee in einem Satz:</strong> „Was du mir tust, tue ich dir zurück."
+                    </p>
+                    <p>
+                        <strong>Beispiel aus dem Alltag:</strong> Stell dir vor, jemand nimmt dir dein Handy weg und verkauft es. Was wäre gerecht? Nach der Vergeltungsgerechtigkeit müsste dieser Person auch ihr Handy weggenommen werden. Gleiches mit Gleichem vergelten.
+                    </p>
+                </div>
+                
+                <div class="help-level">
+                    <h4>🤔 Zum Nachdenken</h4>
+                    <p>
+                        Kann man Vergeltung und Rache unterscheiden? Oder ist Vergeltung nur ein schöneres Wort für Rache? Denk darüber nach: Wenn der Staat einen Mörder tötet, ist das dann anders, als wenn eine Familie aus Rache tötet?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </article>
+    
+    <!-- PRINZIP 2 -->
+    <article id="prinzip2" class="article-2">
+        <h2><span class="number-badge">2</span> Präventionsgerechtigkeit</h2>
+        
+        <div class="image-section">
+            <div class="image-box">
+                <div class="image-icon">🛡️</div>
+            </div>
+            <p class="image-caption">Der Schild symbolisiert: Schutz der Gesellschaft vor Verbrechen</p>
+        </div>
+        
+        <p>
+            Die <span class="term" data-definition="Prävention = Vorbeugung, etwas verhindern bevor es passiert (lateinisch: praevenire = zuvorkommen)">Präventionsgerechtigkeit</span> hat ein anderes Ziel als die Vergeltungsgerechtigkeit. Sie fragt nicht: „Was hat der Täter verdient?", sondern: „Wie können wir verhindern, dass so etwas wieder passiert?" Strafe soll also nicht Rache sein, sondern die Gesellschaft schützen. Es gibt zwei Arten von <span class="term" data-definition="Prävention = Verhinderung, Vorbeugung">Prävention</span>.
+        </p>
+        
+        <p>
+            Die erste Art heißt <span class="term" data-definition="Spezialprävention = Den einzelnen Täter davon abhalten, wieder Verbrechen zu begehen">Spezialprävention</span>. Das bedeutet: Der Täter selbst soll keine neuen Verbrechen mehr begehen können. Bei der Todesstrafe ist das klar: Ein toter Mensch kann nicht mehr morden. Die zweite Art heißt <span class="term" data-definition="Generalprävention = Andere Menschen durch die Strafe abschrecken, damit sie keine Verbrechen begehen">Generalprävention</span>. Das bedeutet: Andere Menschen sollen durch die Strafe <span class="term" data-definition="Abgeschreckt werden = Angst bekommen und deshalb etwas nicht tun">abgeschreckt werden</span>. Die Botschaft ist: „Wenn du mordest, wirst du hingerichtet. Also lass es lieber!"
+        </p>
+        
+        <h3>Was bedeutet das für die Todesstrafe?</h3>
+        
+        <p>
+            Nach der Präventionsgerechtigkeit könnte die Todesstrafe gerecht sein, weil sie die Gesellschaft schützt. Der Täter kann zu 100 Prozent keine neuen Morde begehen. Und andere Menschen bekommen Angst vor der Todesstrafe und morden deshalb nicht. So die Theorie.
+        </p>
+        
+        <p>
+            Aber funktioniert das wirklich? Wissenschaftler haben das untersucht. Sie haben die USA verglichen: Bundesstaaten mit Todesstrafe (z.B. Texas) und Bundesstaaten ohne Todesstrafe (z.B. New York). Das Ergebnis: Es gibt keinen Unterschied! In Staaten mit Todesstrafe gibt es nicht weniger Morde. Manchmal sogar mehr. Warum? Viele Morde passieren <span class="term" data-definition="Im Affekt = Spontan, aus starken Gefühlen heraus, ohne nachzudenken (z.B. aus Wut)">im Affekt</span> – also spontan, aus Wut oder unter Drogen. In solchen Momenten denkt niemand an die Strafe.
+        </p>
+        
+        <div class="troy-box">
+            <h3>📋 Beispiel: Der Fall Troy Davis</h3>
+            <p>
+                Troy Davis wurde beschuldigt, 1989 einen Polizisten erschossen zu haben. Er wurde zum Tode verurteilt und 2011 hingerichtet.
+            </p>
+            <p>
+                <strong>Wie würde die Präventionsgerechtigkeit urteilen?</strong> Sie würde sagen: Die Todesstrafe schützt die Gesellschaft. Troy Davis kann nie wieder jemanden töten (Spezialprävention). Und andere Menschen sehen: Wer einen Polizisten tötet, wird hingerichtet. Das schreckt ab (Generalprävention).
+            </p>
+            <p>
+                <strong>Das Problem:</strong> Studien zeigen, dass die Todesstrafe nicht abschreckt. Und: Auch <span class="term" data-definition="Lebenslange Haft = Gefängnis für den Rest des Lebens, ohne Möglichkeit rauszukommen">lebenslange Haft</span> würde die Gesellschaft vor Troy Davis schützen. Warum also töten?
+            </p>
+        </div>
+        
+        <div class="arguments">
+            <div class="arg-box arg-pro">
+                <h4>✅ Argument FÜR die Todesstrafe</h4>
+                <p>
+                    Die Todesstrafe schützt die Gesellschaft zu 100 Prozent vor Troy Davis. Er kann garantiert nie wieder jemanden töten. Lebenslange Haft bietet diesen absoluten Schutz nicht – es könnte eine <span class="term" data-definition="Flucht = Aus dem Gefängnis entkommen">Flucht</span> geben oder er könnte im Gefängnis jemanden töten. Die Sicherheit der Gesellschaft ist wichtiger als das Leben eines Mörders.
+                </p>
+            </div>
+            <div class="arg-box arg-contra">
+                <h4>❌ Argument GEGEN die Todesstrafe</h4>
+                <p>
+                    Wissenschaftliche Studien beweisen: Die Todesstrafe schreckt nicht ab. In Staaten ohne Todesstrafe gibt es nicht mehr Morde. Auch lebenslange Haft schützt die Gesellschaft effektiv vor dem Täter. Die Todesstrafe ist also aus Sicht der Prävention nicht notwendig – lebenslange Haft reicht aus.
+                </p>
+            </div>
+        </div>
+        
+        <div class="help-section">
+            <button class="help-button" onclick="toggleHelp(2)">
+                <span>💡 Brauchst du Hilfe? Hier gibt es Erklärungen!</span>
+                <span class="help-icon">▼</span>
+            </button>
+            <div class="help-content" id="help-2">
+                <div class="help-level">
+                    <h4>🔤 Wichtige Wörter erklärt</h4>
+                    <p><strong>Prävention:</strong> Etwas verhindern, bevor es passiert (Vorbeugung).</p>
+                    <p><strong>Spezialprävention:</strong> Den einzelnen Täter davon abhalten, wieder Verbrechen zu begehen.</p>
+                    <p><strong>Generalprävention:</strong> Andere Menschen durch die Strafe abschrecken.</p>
+                    <p><strong>Abschreckung:</strong> Jemanden durch Angst vor Strafe von etwas abhalten.</p>
+                    <p><strong>Im Affekt:</strong> Spontan, ohne nachzudenken, aus starken Gefühlen heraus.</p>
+                    <p><strong>Empirisch:</strong> Durch Beobachtung und Untersuchung nachgewiesen.</p>
+                </div>
+                
+                <div class="help-level">
+                    <h4>📖 Einfach erklärt</h4>
+                    <p>
+                        <strong>Die Grundidee in einem Satz:</strong> „Strafe soll schützen, nicht rächen."
+                    </p>
+                    <p>
+                        <strong>Beispiel aus dem Alltag:</strong> In deiner Schule gibt es eine Regel: Wer beim Spicken erwischt wird, bekommt eine 6. Was bewirkt das? Viele Schüler überlegen es sich zweimal, ob sie spicken – aus Angst vor der Strafe. Die Strafe soll abschrecken!
+                    </p>
+                </div>
+                
+                <div class="help-level">
+                    <h4>🤔 Zum Nachdenken</h4>
+                    <p>
+                        Wenn die Todesstrafe nachweislich nicht abschreckt – ist sie dann noch aus Sicht der Präventionsgerechtigkeit zu rechtfertigen? Oder reicht lebenslange Haft genauso gut aus, um die Gesellschaft zu schützen?
+                    </p>
+                </div>
+            </div>
+        </div>
+    </article>
+    
+    <!-- PRINZIP 3 -->
+    <article id="prinzip3" class="article-3">
+        <h2><span class="number-badge">3</span> Resozialisierungsgerechtigkeit</h2>
+        
+        <div class="image-section">
+            <div class="image-box">
+                <div class="image-icon">🔄</div>
+            </div>
+            <p class="image-caption">Der Kreis symbolisiert: Zurück in die Gesellschaft</p>
+        </div>
+        
+        <p>
+            Die <span class="term" data-definition="Resozialisierung = Wiedereingliederung in die Gesellschaft (Re- = zurück, sozial = zur Gesellschaft gehörend)">Resozialisierungsgerechtigkeit</span> glaubt an etwas Wichtiges: <strong>Menschen können sich ändern.</strong> Auch jemand, der ein Verbrechen begangen hat, kann lernen, <span class="term" data-definition="Reue = Bedauern und Traurigkeit über eine schlechte Tat, die man getan hat">Reue</span> zeigen und ein neues Leben beginnen. Strafe soll nach diesem Prinzip nicht nur bestrafen, sondern den Täter bessern. Nach der Strafe soll er wieder normal in der Gesellschaft leben können.
+        </p>
+        
+        <p>
+            Im Gefängnis sollen Täter deshalb nicht nur eingesperrt werden. Sie sollen einen Beruf lernen, zur <span class="term" data-definition="Therapie = Behandlung durch Gespräche mit einem Psychologen, um Probleme zu lösen">Therapie</span> gehen und über ihre Tat nachdenken. Das Ziel ist: Nach der Haftstrafe soll aus dem Täter ein normaler Bürger werden, der keine Verbrechen mehr begeht. Das deutsche Grundgesetz sagt: Jeder Mensch hat Würde – auch ein Verbrecher. Und jeder Mensch hat das Recht auf eine zweite Chance.
+        </p>
+        
+        <h3>Was bedeutet das für die Todesstrafe?</h3>
+        
+        <p>
+            Die Resozialisierungsgerechtigkeit lehnt die Todesstrafe komplett ab. Warum? Weil ein toter Mensch sich nicht mehr ändern kann. Die Todesstrafe macht jede Besserung unmöglich. Sie behandelt den Menschen als <span class="term" data-definition="Hoffnungsloser Fall = Jemand, bei dem keine Verbesserung mehr möglich ist">hoffnungslosen Fall</span>, dem keine Chance gegeben wird. Aber viele Menschen, die im Gefängnis waren, haben ihr Leben geändert. Sie haben einen Beruf gelernt, eine Familie gegründet und helfen heute anderen Menschen. Die Todesstrafe verhindert solche Geschichten.
+        </p>
+        
+        <p>
+            Kritiker sagen: Nicht alle Täter wollen sich ändern. Manche Verbrechen sind so schlimm, dass keine zweite Chance verdient ist. Und: Die Opfer leiden ein Leben lang – warum soll der Täter eine Chance auf ein neues Leben bekommen?
+        </p>
+        
+        <div class="troy-box">
+            <h3>📋 Beispiel: Der Fall Troy Davis</h3>
+            <p>
+                Troy Davis wurde beschuldigt, 1989 einen Polizisten erschossen zu haben. Er wurde zum Tode verurteilt und 2011 hingerichtet. Er war 22 Jahre alt bei der Tat und 42 Jahre alt bei der Hinrichtung.
+            </p>
+            <p>
+                <strong>Wie würde die Resozialisierungsgerechtigkeit urteilen?</strong> Sie würde sagen: Troy Davis war jung bei der Tat. In 20 Jahren Gefängnis hätte er sich ändern können. Er hätte einen Beruf lernen, Reue entwickeln und vielleicht sogar der Familie des Opfers helfen können (z.B. durch Arbeit im Gefängnis). Die Todesstrafe hat ihm diese Chance genommen.
+            </p>
+            <p>
+                <strong>Zusätzliches Problem:</strong> Wenn Troy Davis unschuldig war, wurde nicht nur ein Unschuldiger getötet, sondern auch jede Möglichkeit genommen, den Fehler zu korrigieren. Ein lebender Mensch kann <span class="term" data-definition="Freigesprochen werden = Das Gericht sagt: Du bist unschuldig, du darfst gehen">freigesprochen werden</span>, ein toter nicht.
+            </p>
+        </div>
+        
+        <div class="arguments">
+            <div class="arg-box arg-contra">
+                <h4>❌ Argument GEGEN die Todesstrafe</h4>
+                <p>
+                    Troy Davis war 22 Jahre alt bei der Tat. Menschen können sich in 20 Jahren stark verändern. Im Gefängnis hätte er eine Ausbildung machen, zur Therapie gehen und Reue entwickeln können. Die Todesstrafe hat ihm jede Chance auf Besserung genommen. Ein Mensch ist mehr als seine schlimmste Tat.
+                </p>
+            </div>
+            <div class="arg-box arg-pro">
+                <h4>⚠️ Gegenargument (Kritik)</h4>
+                <p>
+                    Troy Davis hat (laut Urteil) einen Familienvater getötet. Die Frau und Kinder des Polizisten leiden ein Leben lang. Verdient Troy Davis wirklich eine zweite Chance? Seine Opfer haben keine zweite Chance bekommen. Außerdem: Nicht alle Täter ändern sich wirklich – manche spielen nur Theater, um <span class="term" data-definition="Entlassen werden = Aus dem Gefängnis rauskommen, freigelassen werden">entlassen zu werden</span>.
+                </p>
+            </div>
+        </div>
+        
+        <div class="help-section">
+            <button class="
